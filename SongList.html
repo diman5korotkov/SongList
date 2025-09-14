@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дмитрий Коротков</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #1a0a2e 0%, #16213e 25%, #0f3460 50%, #533483 75%, #e94560 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('fon.jpg') center/cover;
+            opacity: 0.15;
+            z-index: -1;
+            filter: blur(1px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 20px 0;
+        }
+
+        .main-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbowText 3s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(255, 107, 107, 0.5);
+            margin-bottom: 8px;
+        }
+
+        @keyframes rainbowText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #b8c5d6;
+            font-weight: 300;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-section {
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 20px 50px 20px 20px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-input::placeholder {
+            color: #b8c5d6;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #4ecdc4;
+            box-shadow: 0 0 30px rgba(78, 205, 196, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: #4ecdc4;
+        }
+
+        .filters-section {
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+            z-index: 1;
+        }
+
+        .filter-btn:hover::before {
+            left: 100%;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(45deg, #4ecdc4, #45b7d1);
+            border-color: #4ecdc4;
+            box-shadow: 0 0 20px rgba(78, 205, 196, 0.5);
+        }
+
+        .songs-container {
+            margin-top: 20px;
+        }
+
+        .songs-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 15px 0;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .songs-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr 150px;
+            align-items: center;
+            padding: 8px 15px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .songs-header div {
+            text-align: center;
+        }
+
+        .songs-header div:first-child {
+            text-align: left;
+        }
+
+        .song-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr 150px;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 8px;
+            padding: 8px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            min-height: 35px;
+            animation: fadeInUp 0.3s ease forwards;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .song-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+
+        .song-item:hover::before {
+            opacity: 1;
+        }
+
+        .song-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border-color: rgba(78, 205, 196, 0.5);
+        }
+
+        .song-title {
+            font-size: 1rem;
+            font-weight: 600;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 2s ease-in-out infinite;
+            text-align: left;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .song-artist {
+            font-size: 0.9rem;
+            color: #b8c5d6;
+            font-weight: 400;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 0 10px;
+        }
+
+        .song-category {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            border-radius: 12px;
+            font-weight: 600;
+            min-height: 24px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .category-all { background: linear-gradient(45deg, #4ecdc4, #45b7d1); }
+        .category-hit { background: linear-gradient(45deg, #e94560, #ff6b6b); }
+        .category-unknown { background: linear-gradient(45deg, #96ceb4, #feca57); }
+        .category-other { background: linear-gradient(45deg, #533483, #9b59b6); }
+        .category-english { background: linear-gradient(45deg, #3498db, #2980b9); }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeInUp 0.6s ease forwards;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .no-results h3 {
+            font-size: 2rem;
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            font-family: 'Orbitron', monospace;
+        }
+
+        .no-results p {
+            font-size: 1.1rem;
+            color: #b8c5d6;
+            font-weight: 300;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Адаптивный дизайн */
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            .main-title { font-size: 2.5rem; }
+            .subtitle { font-size: 1.2rem; }
+            .search-input { padding: 15px 40px 15px 15px; font-size: 1rem; }
+            .filter-buttons { gap: 8px; }
+            .filter-btn { padding: 8px 16px; font-size: 0.85rem; }
+            .songs-grid { gap: 4px; max-width: 95%; }
+            .songs-header { 
+                padding: 6px 12px; 
+                font-size: 0.8rem;
+                grid-template-columns: 1fr 1fr 120px;
+            }
+            .song-item { 
+                padding: 6px 12px; 
+                min-height: 30px;
+                grid-template-columns: 1fr 1fr 120px;
+            }
+            .song-title { font-size: 0.9rem; }
+            .song-artist { font-size: 0.8rem; }
+            .song-category { font-size: 0.7rem; padding: 3px 6px; }
+        }
+
+        @media (max-width: 480px) {
+            .main-title { font-size: 2rem; }
+            .subtitle { font-size: 1rem; }
+            .search-input { padding: 12px 35px 12px 12px; font-size: 0.9rem; }
+            .filter-buttons { gap: 4px; }
+            .filter-btn { padding: 6px 10px; font-size: 0.7rem; }
+            .songs-grid { gap: 3px; }
+            .songs-header { 
+                padding: 5px 10px; 
+                font-size: 0.75rem;
+                grid-template-columns: 1fr 1fr 110px;
+            }
+            .song-item { 
+                padding: 5px 10px; 
+                min-height: 28px;
+                grid-template-columns: 1fr 1fr 110px;
+            }
+            .song-title { font-size: 0.85rem; }
+            .song-artist { font-size: 0.75rem; }
+            .song-category { font-size: 0.65rem; padding: 2px 4px; }
+        }
+
+        @media (max-width: 360px) {
+            .filter-buttons { gap: 3px; }
+            .filter-btn { padding: 5px 8px; font-size: 0.65rem; }
+            .songs-header { 
+                grid-template-columns: 1fr 1fr 100px;
+            }
+            .song-item { 
+                grid-template-columns: 1fr 1fr 100px;
+            }
+            .song-category { font-size: 0.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="main-title">Дмитрий Коротков</h1>
+            <p class="subtitle">Музыкальный репертуар</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Введите название или исполнителя..." class="search-input">
+                <div class="search-icon">🔍</div>
+            </div>
+        </div>
+
+        <div class="filters-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="hit">Шлягеры</button>
+                <button class="filter-btn" data-filter="unknown">Малоизвестный кайф</button>
+                <button class="filter-btn" data-filter="other">Остальной кайф</button>
+                <button class="filter-btn" data-filter="english">English</button>
+            </div>
+        </div>
+
+        <div class="songs-container">
+            <div class="songs-grid" id="songsGrid">
+                <!-- Песни будут загружены через JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // База данных песен из Excel файла
+        const songsDatabase = [
+            {"artist":"10AGE","title":"Пушка","category":"other"},
+            {"artist":"5утра, Ваня Дмитриенко","title":"Не представляешь","category":"other"},
+            {"artist":"Aikko","title":"Глаза стекляшки","category":"unknown"},
+            {"artist":"Animal Jazz","title":"Три полоски","category":"hit"},
+            {"artist":"ANNA ASTI","title":"Царица","category":"hit"},
+            {"artist":"FEDUK","title":"Хлопья летят наверх","category":"other"},
+            {"artist":"KEER","title":"ПОЛВТОРОГО","category":"unknown"},
+            {"artist":"MACAN","title":"Я пытался любить тебя","category":"unknown"},
+            {"artist":"Noize MC","title":"Выдыхай","category":"other"},
+            {"artist":"Noize MC","title":"Любимый цвет","category":"other"},
+            {"artist":"PLC","title":"Навылет","category":"other"},
+            {"artist":"Quest Pistols","title":"Ты так красива","category":"hit"},
+            {"artist":"Roma Smile","title":"Colombo","category":"unknown"},
+            {"artist":"Roma Smile","title":"LSD","category":"unknown"},
+            {"artist":"Roma Smile","title":"Давай поженимся на закате","category":"unknown"},
+            {"artist":"Roma Smile","title":"Давай полетаем","category":"unknown"},
+            {"artist":"Roma Smile","title":"До конца","category":"unknown"},
+            {"artist":"Roma Smile","title":"Забывай","category":"unknown"},
+            {"artist":"Roma Smile","title":"Мне в тебе нравится всё","category":"unknown"},
+            {"artist":"Roma Smile","title":"Пудру","category":"unknown"},
+            {"artist":"Rozhden","title":"Знаешь","category":"other"},
+            {"artist":"Rozhden, PLC","title":"Пустяк","category":"other"},
+            {"artist":"Two Feet","title":"I feel like I'm drowning","category":"english"},
+            {"artist":"Антон Токарев","title":"Седьмой лепесток","category":"hit"},
+            {"artist":"Антон Токарев","title":"Я бы хотел чтобы ты была хуже","category":"unknown"},
+            {"artist":"Баста","title":"Выпускной","category":"hit"},
+            {"artist":"Бумбокс","title":"Вахтерам","category":"hit"},
+            {"artist":"Валентин Стрыкало","title":"Наше лето","category":"hit"},
+            {"artist":"Валентин Стрыкало","title":"Я бью женщин и детей","category":"other"},
+            {"artist":"Валентин Стрыкало","title":"Я стараюсь быть лучше","category":"other"},
+            {"artist":"Ваня Дмитриенко","title":"Вишневый","category":"other"},
+            {"artist":"Ваня Дмитриенко","title":"Мелом","category":"other"},
+            {"artist":"Ваня Дмитриенко","title":"Настоящая","category":"other"},
+            {"artist":"Ваня Дмитриенко","title":"Шелк","category":"other"},
+            {"artist":"Гарик Погорелов","title":"В старых зданиях","category":"unknown"},
+            {"artist":"Гарик Погорелов","title":"Звезды с балконов","category":"unknown"},
+            {"artist":"Гарик Погорелов","title":"Под твоим окном","category":"unknown"},
+            {"artist":"Гарик Погорелов","title":"Салют","category":"unknown"},
+            {"artist":"Гарик Погорелов","title":"Самолеты","category":"unknown"},
+            {"artist":"ГнилаяЛирика","title":"Любить тебя легко","category":"unknown"},
+            {"artist":"Градусы","title":"Голая","category":"hit"},
+            {"artist":"Гражданская оборона","title":"Все идет по плану","category":"hit"},
+            {"artist":"Дайте танк","title":"Люди","category":"other"},
+            {"artist":"Дайте танк","title":"Маленький","category":"other"},
+            {"artist":"Дайте танк","title":"Утро","category":"other"},
+            {"artist":"Драгни","title":"Костер","category":"unknown"},
+            {"artist":"Драгни","title":"Снимки","category":"unknown"},
+            {"artist":"Драгни","title":"Шумоголовый","category":"unknown"},
+            {"artist":"Женя Трофимов","title":"Поезда","category":"hit"},
+            {"artist":"Жуки","title":"Батарейка","category":"hit"},
+            {"artist":"Звери","title":"Районы кварталы","category":"hit"},
+            {"artist":"Иван Дорн","title":"Северное сияние","category":"other"},
+            {"artist":"Ленинград","title":"Просто","category":"unknown"},
+            {"artist":"ЛСП","title":"Никогда","category":"other"},
+            {"artist":"ЛЮБЭ","title":"А река течет","category":"other"},
+            {"artist":"Ляпис Трубецкой","title":"Капитал","category":"hit"},
+            {"artist":"Макс Корж","title":"Жить в кайф","category":"other"},
+            {"artist":"Макс Корж","title":"Мотылёк","category":"other"},
+            {"artist":"Моргенштерн","title":"Cadillac","category":"other"},
+            {"artist":"Моргенштерн","title":"Пойдет","category":"other"},
+            {"artist":"Моргенштерн","title":"Последняя любовь","category":"other"},
+            {"artist":"МУКKA","title":"Девочка с каре","category":"other"},
+            {"artist":"Нервы","title":"Глупая","category":"other"},
+            {"artist":"Нервы","title":"Кому ты звонишь","category":"other"},
+            {"artist":"Нервы","title":"Кофе мой друг","category":"other"},
+            {"artist":"Нервы","title":"Магнитные бури","category":"other"},
+            {"artist":"Нервы","title":"Осень","category":"other"},
+            {"artist":"Нервы","title":"Отрицательный герой","category":"other"},
+            {"artist":"Нервы","title":"Слишком влюблен","category":"other"},
+            {"artist":"Нервы","title":"Станция туман","category":"other"},
+            {"artist":"Нервы","title":"Счастье","category":"other"},
+            {"artist":"Порнофильмы","title":"Я так соскучился","category":"hit"},
+            {"artist":"Свят","title":"Не отпускай","category":"unknown"},
+            {"artist":"Сектор газа","title":"Лирика","category":"hit"},
+            {"artist":"Скриптониit","title":"Это любовь","category":"other"},
+            {"artist":"Сплин","title":"Выхода нет","category":"hit"},
+            {"artist":"Три дня дождя","title":"Перезаряжай","category":"other"},
+            {"artist":"Три дня дождя","title":"Я и одиночество","category":"unknown"},
+            {"artist":"Тринадцать карат","title":"Во снах","category":"unknown"},
+            {"artist":"Тринадцать карат","title":"Еще одна ночь","category":"unknown"},
+            {"artist":"Фейгин","title":"Кто ты такая вообще","category":"unknown"}
+        ];
+        
+        let currentFilter = 'all';
+        let currentSearchTerm = '';
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeEventListeners();
+            // Сортируем все песни по алфавиту при загрузке
+            const sortedSongs = [...songsDatabase].sort((a, b) => {
+                return a.title.localeCompare(b.title, 'ru');
+            });
+            displaySongs(sortedSongs);
+            addTypingEffect();
+            addGlowEffects();
+            addClickEffects();
+            addTitleEffect();
+        });
+
+        // Настройка обработчиков событий
+        function initializeEventListeners() {
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', handleSearch);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchInput.blur(); // Скрываем клавиатуру
+                    document.getElementById('songsGrid').scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'start' 
+                    });
+                }
+            });
+            
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilter = this.getAttribute('data-filter');
+                    filterAndDisplaySongs();
+                });
+            });
+        }
+
+        // Обработка поиска
+        function handleSearch(event) {
+            currentSearchTerm = event.target.value.toLowerCase().trim();
+            filterAndDisplaySongs();
+        }
+
+        // Фильтрация и отображение песен
+        function filterAndDisplaySongs() {
+            let filteredSongs = songsDatabase;
+            
+            if (currentFilter !== 'all') {
+                filteredSongs = filteredSongs.filter(song => song.category === currentFilter);
+            }
+            
+            if (currentSearchTerm) {
+                filteredSongs = filteredSongs.filter(song => 
+                    song.title.toLowerCase().includes(currentSearchTerm) ||
+                    song.artist.toLowerCase().includes(currentSearchTerm)
+                );
+            }
+            
+            // Сортировка по алфавиту по названию песни
+            filteredSongs.sort((a, b) => {
+                return a.title.localeCompare(b.title, 'ru');
+            });
+            
+            displaySongs(filteredSongs);
+        }
+
+        // Отображение песен
+        function displaySongs(songs) {
+            const songsGrid = document.getElementById('songsGrid');
+            
+            if (songs.length === 0) {
+                songsGrid.innerHTML = `
+                    <div class="no-results">
+                        <h3>Песни не найдены</h3>
+                        <p>Попробуйте изменить поисковый запрос или фильтр</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            songsGrid.innerHTML = `
+                <div class="songs-header">
+                    <div>Песня</div>
+                    <div>Исполнитель</div>
+                    <div>Категория</div>
+                </div>
+                ${songs.map((song, index) => {
+                    return `
+                    <div class="song-item" style="animation-delay: ${index * 0.02}s">
+                        <div class="song-title">${song.title}</div>
+                        <div class="song-artist">${song.artist}</div>
+                        <div class="song-category category-${song.category}">
+                            ${getCategoryName(song.category)}
+                        </div>
+                    </div>
+                `;
+                }).join('')}
+            `;
+        }
+
+        // Получение названия категории
+        function getCategoryName(category) {
+            const categoryNames = {
+                'all': 'Все',
+                'hit': 'Шлягеры',
+                'unknown': 'Малоизвестный кайф',
+                'other': 'Остальной кайф',
+                'english': 'English'
+            };
+            return categoryNames[category] || category;
+        }
+
+        // Эффект печатания для поиска
+        function addTypingEffect() {
+            const searchInput = document.getElementById('searchInput');
+            const placeholder = searchInput.placeholder;
+            let i = 0;
+            
+            function typeWriter() {
+                if (i < placeholder.length) {
+                    searchInput.placeholder = placeholder.substring(0, i + 1);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                } else {
+                    setTimeout(() => {
+                        i = 0;
+                        searchInput.placeholder = '';
+                        setTimeout(typeWriter, 1000);
+                    }, 2000);
+                }
+            }
+            
+            setTimeout(typeWriter, 2000);
+        }
+
+        // Эффект свечения при наведении
+        function addGlowEffects() {
+            const songsGrid = document.getElementById('songsGrid');
+            
+            songsGrid.addEventListener('mouseover', function(e) {
+                if (e.target.closest('.song-item')) {
+                    const songItem = e.target.closest('.song-item');
+                    songItem.style.boxShadow = '0 0 30px rgba(78, 205, 196, 0.6)';
+                }
+            });
+            
+            songsGrid.addEventListener('mouseout', function(e) {
+                if (e.target.closest('.song-item')) {
+                    const songItem = e.target.closest('.song-item');
+                    songItem.style.boxShadow = '';
+                }
+            });
+        }
+
+        // Эффект клика на фильтры
+        function addClickEffects() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+        }
+
+        // Эффект мерцания для заголовка
+        function addTitleEffect() {
+            const mainTitle = document.querySelector('.main-title');
+            
+            setInterval(() => {
+                mainTitle.style.textShadow = `
+                    0 0 30px rgba(255, 107, 107, 0.8),
+                    0 0 60px rgba(78, 205, 196, 0.6),
+                    0 0 90px rgba(69, 183, 209, 0.4)
+                `;
+                
+                setTimeout(() => {
+                    mainTitle.style.textShadow = '0 0 30px rgba(255, 107, 107, 0.5)';
+                }, 1000);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
